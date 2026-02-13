@@ -1,0 +1,28 @@
+[debug] [2026-02-10T06:34:27.439Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T06:34:27.441Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T06:34:27.441Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T06:34:27.441Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T06:34:27.451Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T06:34:27.451Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T06:34:27.684Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T06:34:27.685Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T06:34:27.686Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T06:34:27.686Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T06:34:27.697Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T06:34:27.697Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T06:34:27.699Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T06:34:27.699Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T12:21:33.443Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T12:21:33.447Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T12:21:33.447Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T12:21:33.447Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T12:21:33.469Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T12:21:33.469Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T12:21:33.719Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T12:21:33.720Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T12:21:33.721Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T12:21:33.721Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T12:21:33.728Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T12:21:33.729Z] > authorizing via signed-in user (deep@influxiqtech.com)
+[debug] [2026-02-10T12:21:33.730Z] > command requires scopes: ["email","openid","https://www.googleapis.com/auth/cloudplatformprojects.readonly","https://www.googleapis.com/auth/firebase","https://www.googleapis.com/auth/cloud-platform"]
+[debug] [2026-02-10T12:21:33.730Z] > authorizing via signed-in user (deep@influxiqtech.com)

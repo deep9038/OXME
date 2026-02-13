@@ -61,6 +61,18 @@ export {
   StarIcon,
   StarFilledIcon,
   MailIcon,
+  // Admin Panel
+  DashboardIcon,
+  BoxIcon,
+  SettingsIcon,
+  LogoutIcon,
+  ChartIcon,
+  TrendUpIcon,
+  TrendDownIcon,
+  EditIcon,
+  UploadIcon,
+  DollarIcon,
+  AlertIcon,
   // Brand
   OXMELogo,
 } from "./Icons";

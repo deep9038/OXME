@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, type InputHTMLAttributes, useState } from "react";
+import { forwardRef, type InputHTMLAttributes, useState, useId } from "react";
 import { cn } from "@/lib/utils";
 
 export interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
@@ -27,11 +27,14 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
     ref
   ) => {
     const [isFocused, setIsFocused] = useState(false);
+    const autoId = useId();
+    const inputId = props.id || autoId;
 
     return (
       <div className="w-full">
         {label && (
           <label
+            htmlFor={inputId}
             className={cn(
               "mb-2 block text-sm font-medium transition-colors duration-200",
               isFocused ? "text-rose-gold" : "text-text-secondary",
@@ -51,6 +54,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
 
           <input
             ref={ref}
+            id={inputId}
             type={type}
             disabled={disabled}
             onFocus={(e) => {

@@ -1,114 +1,34 @@
 "use client";
 
-import { useState, useRef, useEffect, useCallback } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { Button, ArrowRightIcon, FloatingDecorations } from "@/components/ui";
-import {
-  HERO_CAROUSEL_ITEMS,
-  type HeroCarouselItem,
-} from "@/lib/data/hero-carousel";
 
 // Dynamic import — only loads on client, no SSR
-const HeroCarousel3D = dynamic(
-  () =>
-    import("./HeroCarousel3D").then((mod) => mod.HeroCarousel3D),
+const Hero3DGlasses = dynamic(
+  () => import("./Hero3DGlasses").then((mod) => mod.Hero3DGlasses),
   { ssr: false, loading: () => null }
 );
 
-const AUTO_CYCLE_MS = 5500;
-const SWIPE_THRESHOLD = 50;
+// Static glasses content
+const glassesContent = {
+  accentColor: "#C0C0C0",
+  eyebrow: "Designer Eyewear",
+  heading: ["Vision", "Refined"],
+  description:
+    "Designer frames that elevate your look. Handcrafted lenses and premium materials for unmatched clarity and style.",
+  ctaText: "Explore Eyewear",
+  ctaLink: "/collections/glasses",
+};
 
 export function HeroSection() {
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [isModelLoaded, setIsModelLoaded] = useState(false);
-
-  // Swipe refs
-  const touchStartX = useRef(0);
-
-  // Auto-cycle ref
-  const autoPlayRef = useRef<ReturnType<typeof setInterval> | null>(null);
-
-  const activeItem: HeroCarouselItem = HERO_CAROUSEL_ITEMS[activeIndex];
-  const itemCount = HERO_CAROUSEL_ITEMS.length;
-
-  // --- Navigation helpers ---------------------------------------------------
-
-  const handleNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % itemCount);
-  }, [itemCount]);
-
-  const handlePrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + itemCount) % itemCount);
-  }, [itemCount]);
-
-  // --- Auto-cycle -----------------------------------------------------------
-
-  const resetAutoPlay = useCallback(() => {
-    if (autoPlayRef.current) clearInterval(autoPlayRef.current);
-    autoPlayRef.current = setInterval(() => {
-      if (!document.hidden) handleNext();
-    }, AUTO_CYCLE_MS);
-  }, [handleNext]);
-
-  useEffect(() => {
-    resetAutoPlay();
-
-    const handleVisibility = () => {
-      if (document.hidden) {
-        if (autoPlayRef.current) clearInterval(autoPlayRef.current);
-      } else {
-        resetAutoPlay();
-      }
-    };
-
-    document.addEventListener("visibilitychange", handleVisibility);
-    return () => {
-      if (autoPlayRef.current) clearInterval(autoPlayRef.current);
-      document.removeEventListener("visibilitychange", handleVisibility);
-    };
-  }, [resetAutoPlay]);
-
-  // --- Swipe handlers -------------------------------------------------------
-
-  const onPointerDown = (e: React.TouchEvent | React.MouseEvent) => {
-    touchStartX.current =
-      "touches" in e ? e.touches[0].clientX : e.clientX;
-  };
-
-  const onPointerUp = (e: React.TouchEvent | React.MouseEvent) => {
-    const endX =
-      "changedTouches" in e ? e.changedTouches[0].clientX : e.clientX;
-    const diff = touchStartX.current - endX;
-    if (Math.abs(diff) > SWIPE_THRESHOLD) {
-      if (diff > 0) handleNext();
-      else handlePrev();
-      resetAutoPlay();
-    }
-  };
-
-  // --- Dot click ------------------------------------------------------------
-
-  const goToSlide = (index: number) => {
-    setActiveIndex(index);
-    resetAutoPlay();
-  };
-
-  // ---------------------------------------------------------------------------
-
   return (
-    <section
-      className="relative min-h-screen flex items-center overflow-hidden bg-black"
-      onTouchStart={onPointerDown}
-      onTouchEnd={onPointerUp}
-      onMouseDown={onPointerDown}
-      onMouseUp={onPointerUp}
-    >
-      {/* Dynamic radial glow — accent color shifts per product */}
+    <section className="relative min-h-screen flex items-center overflow-hidden bg-black">
+      {/* Dynamic radial glow — silver for glasses */}
       <div
         className="absolute inset-0 transition-[background] duration-1000 ease-out"
         style={{
-          background: `radial-gradient(ellipse at 60% 50%, ${activeItem.accentColor}0F 0%, transparent 70%)`,
+          background: `radial-gradient(ellipse at 60% 50%, ${glassesContent.accentColor}0F 0%, transparent 70%)`,
         }}
       />
 
@@ -133,25 +53,20 @@ export function HeroSection() {
         }}
       />
 
-      {/* Gold glow behind watch area (center-right) */}
+      {/* Silver glow behind glasses area (center-right) */}
       <div
-        className="absolute inset-0 hidden md:block transition-[background] duration-1000 ease-out"
+        className="absolute inset-0 hidden md:block"
         style={{
-          background: `radial-gradient(ellipse at 65% 50%, ${activeItem.accentColor}14 0%, transparent 50%)`,
+          background: `radial-gradient(ellipse at 65% 50%, ${glassesContent.accentColor}14 0%, transparent 50%)`,
         }}
       />
 
-      {/* 3D Carousel Canvas — fills hero, behind text */}
+      {/* 3D Glasses Canvas — right side of hero */}
       <div
-        className={`absolute inset-0 hidden md:block transition-opacity duration-1000 ${
-          isModelLoaded ? "opacity-100" : "opacity-0"
-        }`}
+        className="absolute inset-0 hidden md:block"
         style={{ zIndex: 5 }}
       >
-        <HeroCarousel3D
-          activeIndex={activeIndex}
-          onLoaded={() => setIsModelLoaded(true)}
-        />
+        <Hero3DGlasses />
       </div>
 
       {/* Floating Decorations */}
@@ -165,51 +80,47 @@ export function HeroSection() {
         style={{ zIndex: 20 }}
       >
         <div className="py-20 md:py-0">
-          {/* Key-based remount for entrance animation */}
-          <div
-            key={activeItem.id}
-            className="max-w-xl text-center md:text-left motion-safe:animate-[heroTextEnter_400ms_ease-out]"
-          >
+          <div className="max-w-xl text-center md:text-left">
             {/* Eyebrow */}
             <div className="mb-6 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/10 bg-white/5 backdrop-blur-sm">
               <span
                 className="w-2 h-2 rounded-full animate-pulse"
-                style={{ backgroundColor: activeItem.accentColor }}
+                style={{ backgroundColor: glassesContent.accentColor }}
               />
               <span
                 className="text-sm font-medium tracking-wide uppercase"
-                style={{ color: activeItem.accentColor }}
+                style={{ color: glassesContent.accentColor }}
               >
-                {activeItem.eyebrow}
+                {glassesContent.eyebrow}
               </span>
             </div>
 
             {/* Main Heading */}
             <h1 className="heading-hero text-text-primary mb-6">
-              <span className="block">{activeItem.heading[0]}</span>
+              <span className="block">{glassesContent.heading[0]}</span>
               <span
                 className="block"
                 style={{
-                  background: `linear-gradient(135deg, ${activeItem.accentColor} 0%, ${activeItem.accentColor}CC 100%)`,
+                  background: `linear-gradient(135deg, ${glassesContent.accentColor} 0%, ${glassesContent.accentColor}CC 100%)`,
                   WebkitBackgroundClip: "text",
                   WebkitTextFillColor: "transparent",
                   backgroundClip: "text",
                 }}
               >
-                {activeItem.heading[1]}
+                {glassesContent.heading[1]}
               </span>
             </h1>
 
             {/* Description */}
             <p className="text-xl md:text-2xl text-text-secondary max-w-lg mb-10">
-              {activeItem.description}
+              {glassesContent.description}
             </p>
 
             {/* CTA Buttons */}
             <div className="flex flex-col sm:flex-row items-center md:items-start gap-4 mb-12">
-              <Link href={activeItem.ctaLink}>
+              <Link href={glassesContent.ctaLink}>
                 <Button size="lg" className="group min-w-[200px]">
-                  {activeItem.ctaText}
+                  {glassesContent.ctaText}
                   <ArrowRightIcon
                     size={18}
                     className="ml-2 transition-transform group-hover:translate-x-1"
@@ -280,28 +191,6 @@ export function HeroSection() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Dot Navigation — bottom-right on desktop, bottom-center on mobile */}
-      <div
-        className="absolute bottom-20 right-8 md:right-12 flex gap-2"
-        style={{ zIndex: 20 }}
-      >
-        {HERO_CAROUSEL_ITEMS.map((item, index) => (
-          <button
-            key={item.id}
-            onClick={() => goToSlide(index)}
-            className="h-2 rounded-full transition-all duration-300"
-            style={{
-              width: index === activeIndex ? 32 : 8,
-              backgroundColor:
-                index === activeIndex
-                  ? activeItem.accentColor
-                  : "rgba(255,255,255,0.3)",
-            }}
-            aria-label={`Go to ${item.eyebrow}`}
-          />
-        ))}
       </div>
 
       {/* Scroll Indicator */}

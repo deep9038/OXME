@@ -3,6 +3,7 @@ export interface HeroCarouselItem {
   modelPath: string;
   category: "watches" | "glasses" | "belts";
   accentColor: string;
+  scale: number;
   eyebrow: string;
   heading: [string, string];
   description: string;
@@ -16,6 +17,7 @@ export const HERO_CAROUSEL_ITEMS: HeroCarouselItem[] = [
     modelPath: "/models/watch-rose-gold.glb",
     category: "watches",
     accentColor: "#D4AF37",
+    scale: 1.2,
     eyebrow: "Signature Timepieces",
     heading: ["Redefine", "Excellence"],
     description:
@@ -28,6 +30,7 @@ export const HERO_CAROUSEL_ITEMS: HeroCarouselItem[] = [
     modelPath: "/models/glasses-aviator.glb",
     category: "glasses",
     accentColor: "#C0C0C0",
+    scale: 0.5,
     eyebrow: "Designer Eyewear",
     heading: ["Vision", "Refined"],
     description:
@@ -40,6 +43,7 @@ export const HERO_CAROUSEL_ITEMS: HeroCarouselItem[] = [
     modelPath: "/models/belt-executive.glb",
     category: "belts",
     accentColor: "#B8962E",
+    scale: 7,
     eyebrow: "Artisan Leather",
     heading: ["Crafted", "Luxury"],
     description:
